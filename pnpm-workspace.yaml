@@ -1,0 +1,23 @@
+packages:
+    - apps/*
+    - packages/*
+
+# Supply-chain protection: only versions older than 7 days are installed (in minutes).
+minimumReleaseAge: 10080
+
+# Transitive dependencies come from the registry only, never from a git repository or a tarball URL.
+blockExoticSubdeps: true
+
+# An install script that is neither allowed nor denied in allowBuilds fails the install instead of being skipped.
+strictDepBuilds: true
+
+# Exact versions in package.json, no ^ or ~.
+savePrefix: ''
+
+engineStrict: true
+
+# esbuild only runs a post-install speed-up; its binary comes from an optional package, so the script is not needed.
+# lefthook's post-install only runs `lefthook install` to register the git hooks (skipped under CI=true).
+allowBuilds:
+    esbuild: false
+    lefthook: true

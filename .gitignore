@@ -1,0 +1,22 @@
+docs
+.idea
+node_modules
+dist
+.turbo
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.output
+.tanstack
+# Written by the Vitest JSON reporter.
+.vitest
+# The local database.
+data
+*.db
+*.db-*
+
+# Local agent settings and notes; the launch configuration is shared.
+.claude/*
+!.claude/launch.json

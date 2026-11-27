@@ -1,0 +1,58 @@
+# Tools and tasks for working on the repository with mise (https://mise.jdx.dev): `mise install` fetches the tools,
+# `mise tasks` lists the tasks and `mise run <task>` runs one.
+# Node is not listed: mise reads the version the project already pins (`devEngines` in `package.json` and
+# `.node-version`). pnpm only needs to start: it switches itself to the exact version pinned in `package.json`.
+# Go and golangci-lint are pinned exactly; a new version is taken only once it is at least 7 days old.
+[tools]
+pnpm = "12"
+go = "1.27.4"
+golangci-lint = "2.15.0"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+
+# The tasks call the scripts in `package.json`, which stay the one place that says what each command does.
+
+[tasks.setup]
+description = "Install dependencies"
+run = "pnpm install"
+
+[tasks.dev]
+description = "Backend and frontend with reload"
+run = "pnpm dev"
+
+[tasks.build]
+description = "Production build of every package"
+run = "pnpm build"
+
+[tasks.up]
+description = "Build the image and run the app in Docker (database in the halir-data volume)"
+run = "docker compose up -d --build"
+
+[tasks.down]
+description = "Stop the Docker app; the database volume stays"
+run = "docker compose down"
+
+[tasks.logs]
+description = "Follow the Docker app's log"
+run = "docker compose logs -f"
+
+[tasks.test]
+description = "Unit and integration tests"
+run = "pnpm test"
+
+[tasks.typecheck]
+description = "TypeScript across the monorepo, go vet for the backend"
+run = "pnpm typecheck"
+
+[tasks.lint]
+description = "oxlint and golangci-lint, warnings fail"
+run = ["pnpm lint", "cd apps/backend && golangci-lint run"]
+
+[tasks.format]
+description = "Format every file"
+run = ["pnpm format", "cd apps/backend && golangci-lint fmt"]
+
+[tasks.verify]
+description = "Everything CI runs: lint, format check, typecheck, tests, build"
+run = ["pnpm verify", "cd apps/backend && golangci-lint run"]

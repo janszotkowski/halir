@@ -1,0 +1,12 @@
+# Git hooks, installed by `pnpm install`. The commit is refused when it would fail the same checks as `mise run verify`.
+pre-commit:
+    parallel: true
+    commands:
+        lint:
+            run: pnpm lint
+        format:
+            run: pnpm format:check
+        go-lint:
+            root: apps/backend/
+            glob: '*.go'
+            run: golangci-lint run
