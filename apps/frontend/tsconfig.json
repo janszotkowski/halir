@@ -1,0 +1,22 @@
+{
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        "jsx": "react-jsx",
+        "allowJs": true,
+        "allowImportingTsExtensions": true,
+        "lib": ["ES2023", "DOM", "DOM.Iterable"],
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "types": ["vite/client", "node"],
+        "paths": {
+            "@components/*": ["./src/components/*"],
+            "@config/*": ["./src/config/*"],
+            "@lib/*": ["./src/lib/*"],
+            "@routes/*": ["./src/routes/*"],
+            "@styles/*": ["./src/styles/*"],
+            "@src/*": ["./src/*"],
+            "@tests/*": ["./tests/*"]
+        }
+    },
+    "include": ["src", "tests", "vite.config.ts", "vitest.config.ts"]
+}
