@@ -1,0 +1,12 @@
+{
+    "name": "@halir/backend",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Backend: Go HTTP API over SQLite; this file only lets turbo run the go commands",
+    "scripts": {
+        "dev": "go run ./cmd/halir",
+        "build": "go build -o dist/halir ./cmd/halir",
+        "test": "go test ./...",
+        "typecheck": "go vet ./..."
+    }
+}

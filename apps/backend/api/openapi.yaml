@@ -1,0 +1,13 @@
+openapi: 3.1.0
+info:
+    title: halir
+    version: 0.0.0
+    description: The source of truth for the API. The Go server and the TypeScript client are generated from this file.
+paths:
+    /healthz:
+        get:
+            operationId: healthz
+            summary: Liveness check
+            responses:
+                '200':
+                    description: The server is up.
