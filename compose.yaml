@@ -1,0 +1,31 @@
+# The app: `docker compose up -d --build`, then http://localhost:8080.
+# The profiles `grafana` and `elastic` (observability stack, see docs/plan.md) are added in M1 and M3.
+
+services:
+    halir:
+        image: halir:dev
+        build: .
+        restart: unless-stopped
+        # A read-only root filesystem (only /data and /tmp take writes), no Linux capabilities, no privilege gain.
+        read_only: true
+        cap_drop: [ALL]
+        security_opt: ['no-new-privileges:true']
+        # SQLite puts the temporary files of large sorts here; the database itself is in /data.
+        tmpfs: ['/tmp:size=64m']
+        environment:
+            HOST: 0.0.0.0
+            PORT: 8080
+            DATABASE_PATH: /data/halir.db
+        volumes:
+            - halir-data:/data
+        logging:
+            driver: json-file
+            options:
+                max-size: 10m
+                max-file: '3'
+        # Passkeys need HTTPS or localhost: published on the host's 127.0.0.1 only; LAN access goes through a reverse proxy.
+        ports:
+            - '127.0.0.1:${HALIR_PORT:-8080}:8080'
+
+volumes:
+    halir-data:
